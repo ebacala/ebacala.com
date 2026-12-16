@@ -115,7 +115,9 @@ const { url, title, description, publishedDate, author, editedDate, ogImage } =
 
     /* Code blocks */
     pre {
-      @apply relative w-full rounded-md;
+      /* indent-0: undo the article's inherited text-indent, which otherwise
+         shifts every code line and pushes text under the diff markers. */
+      @apply relative w-full rounded-md indent-0;
 
       .pre-header {
         @apply w-full sticky top-0 left-0;
@@ -132,8 +134,9 @@ const { url, title, description, publishedDate, author, editedDate, ogImage } =
       code {
         @apply min-w-full overflow-x-scroll text-sm flex flex-col gap-0 pb-2;
 
+        /* pl-7 leaves a gutter for the +/- diff markers (absolute, left-3). */
         .line {
-          @apply leading-6;
+          @apply leading-6 pl-7;
         }
 
         .diff.add {
