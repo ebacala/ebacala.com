@@ -8,4 +8,4 @@ Start every shell command that runs Node, pnpm or Astro with `source ~/.nvm/nvm.
 source ~/.nvm/nvm.sh && nvm use && pnpm test:smoke
 ```
 
-The machine's default Node is older than Astro requires; without `nvm use`, Astro exits with "Node.js vX is not supported by Astro!".
+`.nvmrc` is the project's Node version; the shell's default Node may differ. Without `nvm use`, Astro can exit with "Node.js vX is not supported by Astro!".
