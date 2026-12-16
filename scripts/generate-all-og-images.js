@@ -35,13 +35,22 @@ async function generateAllOGImages() {
 
   console.log(`Found ${blogPosts.length} blog posts to process`);
 
-  // Process each blog post
+  // Process each blog post. Keep going after a failure so every broken post is
+  // reported, then fail the process so `pnpm build` stops.
+  const failures = [];
   for (const postPath of blogPosts) {
     try {
       await processBlogPost(postPath);
     } catch (error) {
       console.error(`Error processing ${postPath}:`, error);
+      failures.push(postPath);
     }
+  }
+
+  if (failures.length > 0) {
+    console.error(`❌ OG image generation failed for ${failures.length} post(s)`);
+    process.exitCode = 1;
+    return;
   }
 
   console.log("✅ All OG images generated!");
@@ -128,4 +137,7 @@ function parseFrontmatter(frontmatterText) {
 }
 
 // Run the script
-generateAllOGImages().catch(console.error);
+generateAllOGImages().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
