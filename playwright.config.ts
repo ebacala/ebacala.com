@@ -23,7 +23,10 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `pnpm astro preview --port ${PORT}`,
+    // --ignore-lock: run a one-off foreground server. Without it, Astro 7
+    // auto-backgrounds `astro preview` when it detects an AI agent, the command
+    // exits immediately, and Playwright reports "webServer exited early".
+    command: `pnpm astro preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: false,
     timeout: 30_000,
