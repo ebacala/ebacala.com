@@ -5,7 +5,7 @@ import { h } from "hastscript";
 
 import { transformerNotationDiff } from "@shikijs/transformers";
 
-// import tailwindcss from "@tailwindcss/vite";
+import tailwindcss from "@tailwindcss/vite";
 
 /**
  * This transformer is used to extract the meta information from the markdown file.
@@ -135,6 +135,6 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [], //tailwindcss()
+    plugins: [tailwindcss()],
   },
 });
