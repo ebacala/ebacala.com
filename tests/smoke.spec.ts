@@ -34,7 +34,10 @@ test("unknown route serves the 404 page", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist/");
 
   expect(response?.status()).toBe(404);
-  await expect(page.getByText("Oops! This page doesn't exist.")).toBeVisible();
+  // Full sentence, so whitespace dropped between the links is caught too.
+  await expect(
+    page.getByText("Oops! This page doesn't exist. Go back or return home."),
+  ).toBeVisible();
 });
 
 test("blog index links to every post and links work", async ({ page }) => {
