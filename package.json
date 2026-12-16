@@ -9,7 +9,9 @@
     "build": "pnpm run generate-og-images && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-og-images": "node scripts/generate-all-og-images.js"
+    "generate-og-images": "node scripts/generate-all-og-images.js",
+    "test:e2e": "playwright test",
+    "test:smoke": "pnpm build && playwright test"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
@@ -22,5 +24,8 @@
     "sharp": "^0.35.3",
     "tailwindcss": "^4.3.2",
     "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
   }
 }
