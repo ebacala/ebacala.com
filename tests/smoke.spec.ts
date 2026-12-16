@@ -91,3 +91,22 @@ test("robots.txt and sitemap are generated", async ({ request }) => {
   expect(sitemap.status()).toBe(200);
   expect(await sitemap.text()).toContain("<sitemapindex");
 });
+
+test("diff line highlights span the full scrollable width of code blocks", async ({ page }) => {
+  await page.goto("/blog/");
+  const posts = await page
+    .locator('section a[href^="/blog/"]')
+    .evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
+
+  for (const path of posts) {
+    await page.goto(path);
+    const shortLines = await page.evaluate(() =>
+      [...document.querySelectorAll("article pre code")].flatMap((code) =>
+        [...code.querySelectorAll<HTMLElement>(".line.diff")]
+          .filter((line) => line.offsetWidth < code.scrollWidth)
+          .map((line) => `${line.offsetWidth}px < ${code.scrollWidth}px: ${line.textContent?.trim()}`),
+      ),
+    );
+    expect(shortLines, path).toEqual([]);
+  }
+});

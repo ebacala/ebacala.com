@@ -132,11 +132,14 @@ const { url, title, description, publishedDate, author, editedDate, ogImage } =
       }
 
       code {
-        @apply min-w-full overflow-x-scroll text-sm flex flex-col gap-0 pb-2;
+        /* grid (not flex-col): the implicit column sizes to the widest line,
+           so every line, and its diff background, spans the full scroll width. */
+        @apply min-w-full overflow-x-scroll text-sm grid pb-2;
 
-        /* pl-7 leaves a gutter for the +/- diff markers (absolute, left-3). */
+        /* pl-7 leaves a gutter for the +/- diff markers (absolute, left-3).
+           relative anchors each marker to its line so it scrolls with it. */
         .line {
-          @apply leading-6 pl-7;
+          @apply relative leading-6 pl-7;
         }
 
         .diff.add {
