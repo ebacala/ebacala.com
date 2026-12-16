@@ -29,7 +29,7 @@ To add a post's OG image: run `pnpm generate-og-images` (it only renders posts w
 
 ## Styling and markup
 
-- Tailwind v4 runs through `@tailwindcss/postcss`, a workaround for https://github.com/withastro/astro/issues/16542 (the Vite plugin is commented out in `astro.config.mjs`). There is no Tailwind config file: global styles are in `src/assets/css/main.css`, and component `<style>` blocks that use `@apply` start with `@reference` to it.
+- Tailwind v4 has no config file: global styles are in `src/assets/css/main.css`, and component `<style>` blocks that use `@apply` start with `@reference` to it.
 - Astro strips whitespace between inline elements in `.astro` templates, so text between links on separate lines gets glued together. Write the spaces explicitly: `</a>{" or "}<a>`.
 - `trailingSlash` is `"always"`: write internal links with a trailing slash (`/blog/`, `/credits/`).
 - `public/tools/minimalist-wallpapers-generator/` is a standalone Alpine.js app served as-is, outside Astro; it reaches the sitemap through `customPages` in `astro.config.mjs`.
