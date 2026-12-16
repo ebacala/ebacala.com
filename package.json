@@ -14,15 +14,15 @@
     "test:smoke": "pnpm build && playwright test"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@astrojs/sitemap": "^3.7.3",
-    "@shikijs/transformers": "^4.3.1",
-    "@tailwindcss/postcss": "^4.3.2",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@shikijs/transformers": "^4.6.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "astro": "^6.4.8",
-    "hastscript": "^9.0.1",
-    "puppeteer": "^25.3.0",
-    "sharp": "^0.35.3",
-    "tailwindcss": "^4.3.2",
+    "hastscript": "^9.0.3",
+    "puppeteer": "^25.19.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
