@@ -1,0 +1,46 @@
+name: Tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Smoke tests
+    # macOS because the screenshot baselines are macOS-only (`-darwin.png`).
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Uses the pnpm version from `packageManager` in package.json.
+      - uses: pnpm/action-setup@v6
+
+      # The pnpm store is deliberately not cached: pnpm can then skip puppeteer's
+      # postinstall script, which downloads the Chrome that the OG image test needs.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm exec playwright install chromium
+
+      - run: pnpm test:smoke
+
+      # Expected/actual/diff images of failed visual tests.
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-results
+          path: test-results/
+          if-no-files-found: ignore
