@@ -13,8 +13,8 @@ concurrency:
 jobs:
   smoke:
     name: Smoke tests
-    # macOS because the screenshot baselines are macOS-only (`-darwin.png`).
-    runs-on: macos-latest
+    # Pinned because the `-linux.png` screenshot baselines depend on the runner's fonts.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -33,7 +33,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm exec playwright install chromium
+      - run: pnpm exec playwright install --with-deps chromium
 
       - run: pnpm test:smoke
 
