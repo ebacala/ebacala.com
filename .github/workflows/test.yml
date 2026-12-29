@@ -35,6 +35,9 @@ jobs:
 
       - run: pnpm exec playwright install --with-deps chromium
 
+      # Ubuntu blocks the user namespaces that puppeteer's Chrome needs for its sandbox.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - run: pnpm test:smoke
 
       # Expected/actual/diff images of failed visual tests.

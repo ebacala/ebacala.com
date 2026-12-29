@@ -17,7 +17,8 @@ source ~/.nvm/nvm.sh && nvm use && pnpm test:smoke
 `pnpm test:smoke` is the done-check for any change: it runs the full build (OG images, `astro check`, Astro build) and then the Playwright tests against the built `dist/`.
 
 - `pnpm test:e2e` tests whatever is already in `dist/`. After editing source, rebuild first, or the tests pass against stale output.
-- Screenshot baselines live in `tests/visual.spec.ts-snapshots/` and are macOS-only (`-darwin.png`). When a visual test fails, open the expected/actual/diff images in `test-results/`. Run `pnpm test:e2e --update-snapshots` only when the visual change is intended, and say so in the PR.
+- Screenshot baselines live in `tests/visual.spec.ts-snapshots/`, one set per platform: `-darwin.png` for local runs, `-linux.png` for CI. When a visual test fails, open the expected/actual/diff images in `test-results/` (in CI, the run's `test-results` artifact).
+- Update baselines only when the visual change is intended, update both sets, and say so in the PR. For macOS, run `pnpm test:e2e --update-snapshots`. For Linux, push, then copy each `<name>-actual.png` from the failed run's artifact (`gh run download <run-id> -n test-results`) over `<name>-chromium-linux.png`: the fonts must be the GitHub runner's.
 
 ## Blog posts
 
